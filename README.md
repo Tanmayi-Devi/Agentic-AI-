@@ -10,36 +10,14 @@ In rapidly evolving technology domains, keeping up with the latest advancements 
 
 This project solves this bottleneck by establishing a **digital assembly line**. It decouples the heavy computational task of factual research from the creative task of professional writing, enabling scalable, automated, and highly customized technical knowledge generation.
 
----
-
 ## 🛠️ System Architecture & Orchestration Design
 
 This system leverages a **Supervisor Orchestration Pattern** managed via an explicit state workflow graph inside `LangGraph`. Instead of linear execution, the system maintains a shared state history and dynamically routes tasks based on the system state.
 
-  [ START ]
-      │
-      ▼
-┌──────────────┐
-│  Supervisor  │◄────────────────────────┐
-│    Router    │                         │
-└──────┬───────┘                         │
-│                                 │
-├───────────────┐                 │
-▼               ▼                 │
-├── [Researcher]  ├── [Writer]           │
-│   Extracts      │   Compiles into      │
-│   Facts         │   Markdown           │
-└──────┬───────┘       └───────┬─────────┘
-│                       │
-└───────────────────────┴───► [ END ]
-
-
 1. **State Initialization:** The system initializes a state dictionary containing a sequential list of messages (`AgentState`), enforced with an appending modifier (`add_messages`).
-2. **Researcher Node:** The input topic is routed to the **Researcher Agent** operating at a low temperature ($0.2$) to ensure objective, deterministic data extraction.
-3. **Writer Node:** The research notes are automatically passed to the **Writer Agent** operating at a higher temperature ($0.7$) to craft an engaging markdown article containing an Introduction, Technical Insights, and Future Outlook.
+2. **Researcher Node:** The input topic is routed to the **Researcher Agent** operating at a low temperature to ensure objective, deterministic data extraction.
+3. **Writer Node:** The research notes are automatically passed to the **Writer Agent** operating at a higher temperature to craft an engaging markdown article containing an Introduction, Technical Insights, and Future Outlook.
 4. **Conditional Routing:** A supervisor router evaluates the state progression at each step, sequentially invoking nodes and terminating clean at `END` when the final newsletter is compiled.
-
----
 
 ## 📂 Repository Structure
 
@@ -54,6 +32,7 @@ agentic-ai-capstone/
 ├── app.py                 # Main orchestration graph, state mapping, and entry point
 ├── requirements.txt       # Project dependency manifest
 └── README.md              # Project documentation and operational manual
+
 🚀 Setup and Installation
 Prerequisites
 Python 3.10 or higher
@@ -64,7 +43,7 @@ Local Installation
 Clone the repository:
 
 Bash
-git clone [https://github.com/your-username/agentic-ai-capstone.git](https://github.com/your-username/agentic-ai-capstone.git)
+git clone https://github.com/your-username/agentic-ai-capstone.git
 cd agentic-ai-capstone
 Create and activate a virtual environment:
 
